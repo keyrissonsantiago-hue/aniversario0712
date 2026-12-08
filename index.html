@@ -744,6 +744,63 @@ h1{margin:0;font:700 clamp(2.1rem,8.4vw,3rem)/1.1 "Dancing Script",cursive;color
   margin-bottom:var(--lh)!important;
   text-shadow:0 1px 0 rgba(255,255,255,.35);
 }
+  /* === AJUSTES PARA CELULAR (só adições, nada do original foi alterado) === */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+img{max-width:100%}
+
+/* Respeita as áreas do notch / barra inferior */
+.cover{padding:max(24px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px))}
+.lb,.note{padding:max(24px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px))}
+.lx{right:max(16px,env(safe-area-inset-right,0px))}
+.lp{left:max(12px,env(safe-area-inset-left,0px))}
+.ln{right:max(12px,env(safe-area-inset-right,0px))}
+
+/* Celular não tem "hover": evita foto ficando ampliada depois do toque */
+@media(hover:none){
+  .ph:hover{transform:rotate(var(--r)) !important}
+  .ph:hover .pic img{filter:sepia(.32) saturate(1.18) contrast(1.06) brightness(1.04) hue-rotate(-5deg)}
+  .btn:hover{transform:none}
+}
+
+/* Celulares em geral */
+@media(max-width:600px){
+  .cover{gap:32px}
+  /* a folha não estoura a tela ao ser ampliada */
+  @keyframes place{from{transform:translateY(-63%)}to{transform:translateY(-30%) scale(1.3)}}
+  .paper{margin:8px auto}
+  .sheet{min-height:calc(100vh - 16px);min-height:calc(100dvh - 16px)}
+  .lbf .ph{--tw:min(80vw,calc(52dvh*.82),340px)}
+  .lbtn{width:42px;height:42px;font-size:1.5rem}
+  .music-name{white-space:normal;font-size:14px;line-height:1.1}
+  .music-wrap{flex-wrap:nowrap;max-width:100%}
+  .sea .bottle{left:50%}
+}
+
+/* Celulares pequenos (até ~380px) */
+@media(max-width:380px){
+  .paper{width:calc(100% - 6px);--tw:clamp(62px,18vw,74px);--vw:calc(var(--tw) + 16px);--sea:90px}
+  .ttl{padding-left:8px!important;padding-right:10px!important}
+  h1{font-size:clamp(1.8rem,9vw,2.2rem)}
+  .msg{padding-left:11px!important;padding-right:6px!important}
+  .msg p{font-size:.95rem!important;line-height:30px!important;margin-bottom:30px!important}
+  .msg{background:repeating-linear-gradient(to bottom,transparent 0 22px,rgba(104,78,47,.4) 22px 23px,transparent 23px 30px)!important}
+  .msg p.closing-line{font-size:1.2rem!important}
+  .date-stamp{font-size:9px!important;left:8px!important}
+  .botanical-a{width:62px;height:93px;left:60px}
+  .ornament-a,.ornament-b{display:none}
+  .music-player{width:30px;height:30px;flex-basis:30px}
+}
+
+/* Celular deitado (pouca altura) */
+@media(max-height:480px) and (orientation:landscape){
+  .cover{gap:14px;flex-direction:row;flex-wrap:wrap}
+  .hello{font-size:1.6rem}
+  .env{--w:min(240px,40vw)}
+  .lbf .ph{--tw:min(40vw,calc(60dvh*.82),300px)}
+}
+
+/* Telas grandes continuam iguais; só impede a carta de ficar gigante */
+@media(min-width:1200px){.paper{width:min(760px,calc(100% - 32px))}}
 @media(max-width:600px){
   .msg p.closing-line{font-size:clamp(1.25rem,4.6vw,1.5rem)!important}
 }
